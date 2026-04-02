@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Khushi 💜</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bts-purple: #8e44ad;
+            --bts-light: #d2b4de;
+            --sunset-top: #f8bbd0; 
+            --sunset-mid: #e1bee7; 
+            --sunset-bottom: #ce93d8; 
+            --glass: rgba(255, 255, 255, 0.55);
+        }
+        
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- THE ROMANTIC SUNSET WORLD --- */
+        .world {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(180deg, var(--sunset-top) 0%, var(--sunset-mid) 50%, var(--sunset-bottom) 100%);
+            z-index: -2;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 20%; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 120px;
+            background: linear-gradient(to bottom, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 152, 0, 0.6), 0 0 120px rgba(255, 235, 59, 0.4);
+            animation: pulseSun 5s infinite alternate;
+        }
+        
+        .cloud {
+            position: absolute; background: rgba(255, 240, 245, 0.7);
+            border-radius: 50px; filter: blur(3px); animation: float linear infinite;
+        }
+        .cloud::before, .cloud::after { content: ''; position: absolute; background: rgba(255, 240, 245, 0.7); border-radius: 50%; }
+        .c1 { width: 180px; height: 60px; top: 15%; left: -200px; animation-duration: 40s; }
+        .c1::before { width: 80px; height: 80px; top: -40px; left: 30px; }
+        .c1::after { width: 60px; height: 60px; top: -25px; left: 90px; }
+        
+        .c2 { width: 140px; height: 50px; top: 40%; left: -150px; animation-duration: 55s; animation-delay: 10s; opacity: 0.6; }
+        .c2::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+
+        .firefly {
+            position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #f8bbd0;
+            animation: floatUpMagic 10s infinite linear; opacity: 0.8;
+        }
+        
+        .ground {
+            position: fixed; bottom: 0; left: 0; width: 100vw; height: 12vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.4));
+            backdrop-filter: blur(8px); border-top: 1px solid rgba(255, 255, 255, 0.6); z-index: -1;
+        }
+
+        @keyframes float { 0% { transform: translateX(-250px); } 100% { transform: translateX(120vw); } }
+        @keyframes pulseSun { 0% { transform: translateX(-50%) scale(1); opacity: 0.85; } 100% { transform: translateX(-50%) scale(1.05); opacity: 1; } }
+        @keyframes floatUpMagic { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-20vh) scale(1.5); opacity: 0; } }
+
+        /* --- THE CHARACTERS --- */
+        .stage {
+            position: fixed; bottom: 10vh; left: 0; width: 100vw;
+            display: flex; justify-content: center; gap: 70px;
+            z-index: 15; transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            pointer-events: none;
+        }
+        .character { font-size: 5rem; transition: all 0.5s ease; position: relative; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15)); }
+        .face-right { display: inline-block; transform: scaleX(-1); }
+        
+        .teardrop { position: absolute; top: 50px; left: 20px; font-size: 1.5rem; opacity: 0; transition: 0.2s; }
+        .crying .teardrop { opacity: 1; animation: cryDrop 0.8s infinite; }
+        @keyframes cryDrop { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(40px) scale(0.5); opacity: 0; } }
+        
+        .happy-hearts { position: absolute; top: -40px; left: 15px; font-size: 2.5rem; opacity: 0; }
+        .celebrate .happy-hearts { opacity: 1; animation: floatUpHeart 2s infinite ease-out; }
+        @keyframes floatUpHeart { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 100% { transform: translateY(-70px) scale(1.2); opacity: 0; } }
+
+        /* --- CARDS & BUTTONS --- */
+        .scroll-section {
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 5vh 20px 35vh 20px; position: relative; z-index: 5;
+        }
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 35px; padding: 40px; box-shadow: 0 25px 50px rgba(142, 68, 173, 0.15);
+            border: 1px solid rgba(255,255,255,0.9); text-align: center; max-width: 550px; width: 100%;
+        }
+        h2 { font-family: 'Dancing Script', cursive; color: #6a1b9a; font-size: 3.2rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(255,255,255,0.5); }
+        p { color: #4a4a4a; font-size: 1.15rem; line-height: 1.8; font-weight: 400; }
+        .lyrics { 
+            font-style: italic; color: #4a148c; font-weight: 500; margin: 25px 0; border-left: 4px solid #ba68c8;
+            padding-left: 15px; font-size: 1.25rem; background: rgba(255,255,255,0.3); padding: 10px 15px; border-radius: 0 10px 10px 0;
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, #ba68c8, #8e44ad); color: white; border-radius: 50px; padding: 14px 45px; 
+            border: none; font-weight: 600; font-size: 1.1rem; letter-spacing: 1px; transition: all 0.3s ease; 
+            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.3); display: inline-block; text-decoration: none; margin-top: 15px; pointer-events: auto; cursor: pointer;
+        }
+        .btn-purple:hover { transform: translateY(-4px); box-shadow: 0 15px 25px rgba(142, 68, 173, 0.4); color: white; }
+        
+        /* Updated Proposal Button Container */
+        .proposal-container {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 15px; margin-top: 30px; min-height: 120px;
+        }
+        #yesBtn { transform-origin: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        #noBtn { 
+            background: white; color: #8e44ad; border: 2px solid #e1bee7; 
+            font-size: 1rem; padding: 10px 30px;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 600px) {
+            .character { font-size: 3.8rem; } 
+            .glass-card { padding: 30px 20px; }
+            h2 { font-size: 2.5rem; } p { font-size: 1rem; } .lyrics { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="world" id="world">
+        <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    </div>
+    <div class="ground"></div>
+
+    <div class="stage" id="stage">
+        <div class="character" id="boyChar">
+            <span id="boyEmoji" class="face-right">🧍🏻‍♂️</span>
+            <div class="teardrop">💧</div><div class="happy-hearts">💜</div>
+        </div>
+        <div class="character" id="girlChar">
+            <span id="girlEmoji">🧍🏻‍♀️</span>
+        </div>
+    </div>
+
+    <section class="scroll-section">
+        <div class="glass-card">
+            <h2>Hi Khushi ✨</h2>
+            <p>I built this aesthetic space just for you. Take a deep breath, scroll down, and let me show you what's on my mind.</p>
+            <a href="#page2" class="btn-purple">Begin the Journey 💜</a>
+        </div>
+    </section>
+
+    <section id="page2" class="scroll-section">
+        <div class="glass-card">
+            <h2>The Perfect Vibe</h2>
+            <p>In a world full of noise, talking to you feels like putting on headphones and listening to my favorite lo-fi track.</p>
+            <div class="lyrics">"Teri saadgi ch hi saari gal baat hai..."</div>
+            <p>You have this beautiful mix of a bright BTS melody and the deep, soulful lyrics of a Nivair Pannu song.</p>
+            <a href="#page3" class="btn-purple">Next 👉</a>
+        </div>
+    </section>
+
+    <section id="page3" class="scroll-section">
+        <div class="glass-card">
+            <h2>A Brighter World</h2>
+            <div class="lyrics">"Meri duniya ch rang tere karke ne..."</div>
+            <p>Before we started talking so much, things were just normal. Now, every notification makes me hope it's your name lighting up my screen.</p>
+            <a href="#page4" class="btn-purple">Next 👉</a>
+        </div>
+    </section>
+
+    <section id="page4" class="scroll-section">
+        <div class="glass-card">
+            <h2>The Peace</h2>
+            <div class="lyrics">"Teri gallan ch sukoon milda ae..."</div>
+            <p>You have this calming effect on me. No matter how crazy the day gets, or how loud the world is, talking to you is my favorite quiet place.</p>
+            <a href="#page5" class="btn-purple">Next 👉</a>
+        </div>
+    </section>
+
+    <section id="page5" class="scroll-section">
+        <div class="glass-card">
+            <h2>Unspoken Words</h2>
+            <p>I don't think I've ever told you this, but you're the first person I want to share my good news with, and the only one who can calm my mind.</p>
+            <p>I value you way more than just a friend.</p>
+            <a href="#page6" class="btn-purple">Next 👉</a>
+        </div>
+    </section>
+
+    <section id="page6" class="scroll-section">
+        <div class="glass-card">
+            <h2>Just You</h2>
+            <div class="lyrics">"Dil di dhadkan ch tera hi naam vasda..."</div>
+            <p>I realized I don't want to just be in your life; I want to be the reason you smile when you wake up in the morning.</p>
+            <a href="#proposal" class="btn-purple">One Last Thing 💜</a>
+        </div>
+    </section>
+
+    <section id="proposal" class="scroll-section">
+        <div class="glass-card" id="askCard">
+            <h2>Khushi... 💜</h2>
+            <p>I may not have a grand stage, but I have this little world, and my whole heart.</p>
+            <p style="font-size: 1.4rem; font-weight: 600; color: #6a1b9a; margin-top: 15px;">Will you be my girlfriend?</p>
+            
+            <div class="proposal-container">
+                <button id="yesBtn" class="btn-purple" onclick="acceptProposal()">Yes!</button>
+                <button id="noBtn" class="btn-purple">No</button>
+            </div>
+        </div>
+
+        <div class="glass-card hidden" id="successCard">
+            <h2>Borahae! 🌌✨</h2>
+            <p>You just made me the happiest guy in this world.</p>
+            <div class="lyrics">"Hun tu meri ae, te main tera."</div>
+            <p class="mt-3" style="font-size: 1rem; color: #888;">Take a screenshot and send it to me! 📸</p>
+        </div>
+    </section>
+
+    <script>
+        // Magic Fireflies
+        const world = document.getElementById('world');
+        for(let i=0; i<20; i++) {
+            let firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            firefly.style.left = Math.random() * 100 + 'vw';
+            firefly.style.animationDelay = Math.random() * 10 + 's';
+            world.appendChild(firefly);
+        }
+
+        const boyEmoji = document.getElementById('boyEmoji');
+        const boyChar = document.getElementById('boyChar');
+        const stage = document.getElementById('stage');
+        
+        // Dynamic "No" Button Logic
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        // Nivair Pannu inspired lines for when she clicks No
+        const noTexts = [
+            "Soch lai yaar... 🥺",
+            "Maan ja na, Khushi...",
+            "Chal ik mauka de ke dekh...",
+            "Jivein thandi hwa te taareyan di raat hai... don't say no!",
+            "You're breaking my heart! 😭",
+            "Okay, I'm hiding this button now."
+        ];
+        
+        let noClicks = 0;
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Boy cries every time she hits No
+            boyChar.classList.add('crying');
+            boyEmoji.innerText = '😭'; 
+            
+            setTimeout(() => {
+                if(!boyChar.classList.contains('celebrate')) {
+                    boyChar.classList.remove('crying');
+                    boyEmoji.innerText = '🧎🏻‍♂️';
+                }
+            }, 1000);
+
+            // Change text and increase Yes button size
+            if (noClicks < noTexts.length - 1) {
+                noBtn.innerText = noTexts[noClicks];
+                noClicks++;
+                
+                // Yes button grows!
+                let currentScale = 1 + (noClicks * 0.3);
+                yesBtn.style.transform = `scale(${currentScale})`;
+            } else {
+                // Final stage: No button vanishes, Yes is huge
+                noBtn.style.display = 'none';
+                yesBtn.style.transform = `scale(2.5)`;
+                yesBtn.innerText = "YES (It's the only option!)";
+            }
+        });
+
+        // Kneeling Observer
+        const proposalSection = document.getElementById('proposal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    boyEmoji.innerText = '🧎🏻‍♂️';
+                } else {
+                    boyEmoji.innerText = '🧍🏻‍♂️';
+                    boyChar.classList.remove('crying');
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(proposalSection);
+
+        // 'Yes' Button Celebration
+        function acceptProposal() {
+            document.getElementById('askCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+            
+            boyChar.classList.remove('crying');
+            boyChar.classList.add('celebrate');
+            
+            boyEmoji.innerText = '👦🏻'; 
+            document.getElementById('girlEmoji').innerText = '👧🏻';
+            
+            stage.style.gap = '0px'; 
+        }
+    </script>
+</body>
+</html>
